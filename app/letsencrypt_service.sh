@@ -646,14 +646,34 @@ if [[ "${1}" == "--source-only" ]]; then
 fi
 
 pid=
-# Service Loop: When this script exits, start it again.
-trap '[[ $pid ]] && kill $pid; exec $0' EXIT
-trap 'trap - EXIT' INT TERM
+service_requested=false
 
-update_certs "$@"
+shutdown_handler() {
+    trap - EXIT INT TERM USR1
+    [[ -n "${pid}" ]] && kill "${pid}" 2>/dev/null
+    exit 0
+}
 
-# Wait some amount of time
-echo "Sleep for ${CERTS_UPDATE_INTERVAL}s"
-sleep "${CERTS_UPDATE_INTERVAL}" & pid=$!
-wait
-pid=
+usr1_handler() {
+    service_requested=true
+    [[ -n "${pid}" ]] && kill "${pid}" 2>/dev/null
+}
+
+trap shutdown_handler EXIT INT TERM
+trap usr1_handler USR1
+
+# Service Loop
+while true; do
+    service_requested=false
+    update_certs "$@"
+
+    # USR1 requests an update immediately instead of waiting for the next interval.
+    if [[ "${service_requested}" == 'true' ]]; then
+        continue
+    fi
+
+    echo "Sleep for ${CERTS_UPDATE_INTERVAL}s"
+    sleep "${CERTS_UPDATE_INTERVAL}" & pid=$!
+    wait "${pid}"
+    pid=
+done
