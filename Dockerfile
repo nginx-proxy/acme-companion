@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 FROM docker.io/nginxproxy/docker-gen:0.18.0 AS docker-gen
 
-FROM docker.io/library/alpine:3.24.4
+FROM docker.io/library/alpine:3.25.0
 
 ARG GIT_DESCRIBE="unknown"
 ARG ACMESH_VERSION=3.1.7
