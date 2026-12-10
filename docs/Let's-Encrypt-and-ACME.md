@@ -12,7 +12,7 @@ The following environment variables are optional and parametrize the way the Let
 
 #### DNS-01 ACME challenge
 
-In order to switch to the DNS-01 ACME challenge, set the `ACME_CHALLENGE` environment variable to `DNS-01` on your acme-companion container. This will also require you to set the `ACMESH_DNS_API_CONFIG` environment variable to a JSON or YAML string containing the configuration for the DNS provider you are using. Inside the JSON or YAML string, the `DNS_API` property is always required and should be set to the name of the [acme.sh DNS API](https://github.com/acmesh-official/acme.sh/tree/3.1.7/dnsapi) you want to use.
+In order to switch to the DNS-01 ACME challenge, set the `ACME_CHALLENGE` environment variable to `DNS-01` on your acme-companion container. This will also require you to set the `ACMESH_DNS_API_CONFIG` environment variable to a JSON or YAML string containing the configuration for the DNS provider you are using. Inside the JSON or YAML string, the `DNS_API` property is always required and should be set to the name of the [acme.sh DNS API](https://github.com/acmesh-official/acme.sh/tree/3.1.8/dnsapi) you want to use.
 
 When using the DNS-01 ACME challenge, you can optionally configure the time (in seconds) that acme.sh should wait for DNS TXT records to propagate before attempting validation. This is done by adding the (optional) `DNS_SLEEP` property to the `ACMESH_DNS_API_CONFIG` environment variable.
 
@@ -105,8 +105,10 @@ The `ACME_EMAIL` environment variable must be a valid email and can be used to r
 
 #### Private key size
 
-The `ACME_KEYSIZE` environment variable determines the type and size of the requested key. Supported values are `2048`, `3072`, `4096` or `8192` for RSA keys, and `ec-256`, `ec-384` or `ec-521` for elliptic curve keys. The default is RSA 4096.  
+The `ACME_KEYSIZE` environment variable determines the type and size of the requested key. Supported values are `2048`, `3072`, `4096` or `8192` for RSA keys, and `ec-384` or `ec-521` for elliptic curve keys. The default is RSA 4096.  
 To change the global default set the `DEFAULT_KEY_SIZE` environment variable on the **acme-companion** container to one of the supported values specified above.
+
+**Notice:** Starting with acme-companion 2.8.4, `ec-256` is no longer supported because acme-companion does not pass `--force`, which acme.sh 3.1.8 requires when requesting new `ec-256` keys. Existing `ec-256` certificates are switched to `ec-384` when renewed. See the [acme.sh 3.1.8 release notes](https://github.com/acmesh-official/acme.sh/releases/tag/3.1.8).
 
 #### OCSP stapling
 

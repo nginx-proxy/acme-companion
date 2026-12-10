@@ -4,7 +4,7 @@ FROM docker.io/nginxproxy/docker-gen:0.18.0 AS docker-gen
 FROM docker.io/library/alpine:3.25.0
 
 ARG GIT_DESCRIBE="unknown"
-ARG ACMESH_VERSION=3.1.7
+ARG ACMESH_VERSION=3.1.8
 
 ENV ACMESH_VERSION=${ACMESH_VERSION} \
     COMPANION_VERSION=${GIT_DESCRIBE} \
