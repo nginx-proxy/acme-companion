@@ -15,8 +15,8 @@ $ docker exec nginx-proxy-acme signal_le_service
 ```
 Unlike the previous command, this won't force renewal of certificates that don't need to be renewed.
 
-### Show certificates informations
-To display informations about your existing certificates, use the following command:
+### Show certificates information
+To display information about your existing certificates, use the following command:
 
 ```bash
 $ docker exec nginx-proxy-acme cert_status

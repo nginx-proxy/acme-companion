@@ -10,7 +10,7 @@ Check your host `80` and `443` ports **from the outside** (as in from a host hav
 
 #### your domain name does not resolve to your host IPv4 and/or IPv6.
 
-Check that your domain name A (and AAAA, if present) records points to the correct adresses using `drill`, `dig` or `nslookup`.
+Check that your domain name A (and AAAA, if present) records points to the correct addresses using `drill`, `dig` or `nslookup`.
 
 #### your domain name advertise an AAAA (IPv6) record, but your host or your host's docker isn't actually reachable over IPv6.
 
