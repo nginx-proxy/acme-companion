@@ -607,7 +607,7 @@ function update_certs {
                 local -n hosts_array="${hosts_var}"
                 
                 local -n acme_challenge="ACME_${cid}_CHALLENGE"
-                acme_challenge="${acme_challenge:-HTTP-01}"
+                acme_challenge="${acme_challenge:-${ACME_CHALLENGE:-HTTP-01}}"
                 
                 if [[ "${acme_challenge}" == "HTTP-01" ]]; then
                     for domain in "${hosts_array[@]}"; do
