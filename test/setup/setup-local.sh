@@ -106,8 +106,8 @@ EOF
       hosts+=(pebble pebble-challtestsrv)
     fi
     for host in "${hosts[@]}"; do
-      grep -q "127.0.0.1 ${host} # le-companion test suite" /etc/hosts \
-        || echo "127.0.0.1 ${host} # le-companion test suite" \
+      grep -q "10.30.50.1 ${host} # le-companion test suite" /etc/hosts \
+        || echo "10.30.50.1 ${host} # le-companion test suite" \
         | sudo tee -a /etc/hosts
     done
 
