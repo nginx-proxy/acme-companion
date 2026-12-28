@@ -84,7 +84,7 @@ Single bash variables:
 
 DNS-01 related variables:
 
-`ACME_uniqueidentifier_CHALLENGE`: Defaults to HTTP-01. In order to switch to the DNS-01 ACME challenge set it to `DNS-01`
+`ACME_uniqueidentifier_CHALLENGE`: Defaults to the **acme-companion** container's `ACME_CHALLENGE`, or HTTP-01 if it is not set. In order to switch to the DNS-01 ACME challenge set it to `DNS-01`
 
 `ACMESH_uniqueidentifier_DNS_API_CONFIG`: Defaults to the values of DNS_API_CONFIG. However if you wish to specify a specific DNS-01 verification method on a particular standalone certificate. It must be defined as a bash associative array.
 
