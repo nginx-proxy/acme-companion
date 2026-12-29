@@ -144,7 +144,7 @@ jobs:
           test_domains+=(pebble pebble-challtestsrv)
           for domain in "${test_domains[@]}"
           do
-              echo "127.0.0.1 $domain" | sudo tee -a /etc/hosts
+              echo "10.30.50.1 $domain" | sudo tee -a /etc/hosts
           done
 
       - name: Setup Pebble

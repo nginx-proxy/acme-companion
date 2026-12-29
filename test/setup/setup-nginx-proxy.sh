@@ -21,7 +21,7 @@ esac
 case ${SETUP} in
 
   2containers)
-    docker run -d -p 80:80 -p 443:443 \
+    docker run -d -p 10.30.50.1:80:80 -p 10.30.50.1:443:443 \
       --name "${NGINX_CONTAINER_NAME}" \
       -v /etc/nginx/certs \
       -v /etc/nginx/conf.d \
@@ -36,7 +36,7 @@ case ${SETUP} in
   3containers)
     curl https://raw.githubusercontent.com/nginx-proxy/nginx-proxy/main/nginx.tmpl > "${GITHUB_WORKSPACE}/nginx.tmpl"
 
-    docker run -d -p 80:80 -p 443:443 \
+    docker run -d -p 10.30.50.1:80:80 -p 10.30.50.1:443:443 \
       --name "${NGINX_CONTAINER_NAME}" \
       -v /etc/nginx/certs \
       -v /etc/nginx/conf.d \
