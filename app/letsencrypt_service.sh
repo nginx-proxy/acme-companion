@@ -553,7 +553,10 @@ function update_cert {
             params_install_arr=("${params_base_arr[@]}" --domain "${base_domain}" "${params_install_arr[@]}")
             [[ "${cert_keysize}" == ec-* ]] && params_install_arr+=(--ecc)
             [[ "${DEBUG}" == 1 ]] && echo "Calling acme.sh --install-cert with the following parameters : ${params_install_arr[*]}"
-            if ! acme.sh --install-cert "${params_install_arr[@]}"; then
+            if acme.sh --install-cert "${params_install_arr[@]}"; then
+                should_reload_nginx='true'
+                should_restart_container='true'
+            else
                 echo "Error: acme.sh --install-cert failed for ${base_domain}, certificate files are still missing."
             fi
         fi
